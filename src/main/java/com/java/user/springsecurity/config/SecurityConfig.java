@@ -1,5 +1,6 @@
 package com.java.user.springsecurity.config;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationProvider;
@@ -19,10 +20,14 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 @Configuration
 @EnableMethodSecurity
+@RequiredArgsConstructor
 public class SecurityConfig {
+
+    private final JwtAuthRequestFilter jwtAuthenticationFilter;
 
 
     @Bean
@@ -37,7 +42,8 @@ public class SecurityConfig {
                         .anyRequest().authenticated() // Qalan bütün səhifələr üçün giriş mütləqdir
                 )
              //   .formLogin(Customizer.withDefaults())
-                .csrf(csrf -> csrf.disable());
+                .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
+        // .csrf(csrf -> csrf.disable());
 
         return http.build();
     }
