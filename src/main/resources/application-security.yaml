@@ -4,6 +4,7 @@ application:
       credentials:
         iss: '2222'
         aud: 'gw-accr-test.e-cbar.az'
+        roles: "ROLE_USER"
 security-jwt:
   jwtProperties:
     secret: a-string-secret-at-least-256-bits-long

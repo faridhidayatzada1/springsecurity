@@ -22,4 +22,8 @@ public class JwtController {
     public String getIssueJwtToken(){
         return jwtService.issueToken();
     }
+
+    public String getAuthToken(){
+        return
+    }
 }

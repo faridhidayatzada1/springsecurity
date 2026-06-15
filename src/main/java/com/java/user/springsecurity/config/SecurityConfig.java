@@ -40,10 +40,7 @@ public class SecurityConfig {
                         .requestMatchers("/auth/role_admin/**").hasRole("ADMIN") // Buna permission olmayacaq, çünki inMemory-də admin yoxdur.
                         .requestMatchers("/jwt/**").permitAll()
                         .anyRequest().authenticated() // Qalan bütün səhifələr üçün giriş mütləqdir
-                )
-             //   .formLogin(Customizer.withDefaults())
-                .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
-        // .csrf(csrf -> csrf.disable());
+                ).addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
     }
