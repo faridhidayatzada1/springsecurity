@@ -33,6 +33,7 @@ public class ApplicationProperties {
 
                 private String iss;
                 private String aud;
+                private String roles;
 
             }
         }

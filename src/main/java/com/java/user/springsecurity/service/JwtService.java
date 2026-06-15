@@ -15,6 +15,7 @@ import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.util.Date;
+import java.util.List;
 import java.util.Map;
 
 @Service
@@ -46,7 +47,7 @@ public class JwtService {
     }
 
     private static final long CLOCK_SKEW_SECONDS = 10;
-    private static final long EXPIRATION_SECONDS = 3600;
+    private static final long EXPIRATION_SECONDS = 3600*60*360;
 
     public String issueToken(){
 
@@ -55,7 +56,8 @@ public class JwtService {
 
         Map<String, Object> claims = Map.of(
                 "iss",credentials.getIss(),
-                "aud",credentials.getAud()
+                "aud",credentials.getAud(),
+                "roles", List.of(credentials.getRoles())
 
         );
 

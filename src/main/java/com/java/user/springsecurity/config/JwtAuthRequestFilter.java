@@ -25,9 +25,11 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class JwtAuthRequestFilter extends OncePerRequestFilter {
 
+    private final JwtTokenConfigProperties tokenConfigProperties;
+
     // filterimiz logindən əvvəl işləsin. UsernmaPassword except edir, bizə də logindən əvvəl işlənməsi lazımdır.
     //filter class-i create etdikden sonra, include etmeliyik SecurityChain methodumuza.
-    private final JwtService jwtService;
+
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
@@ -44,7 +46,7 @@ public class JwtAuthRequestFilter extends OncePerRequestFilter {
         try {
             // Tokeni validate et və claims-i oxu
             Claims claims = Jwts.parser()
-                    .verifyWith(Keys.hmacShaKeyFor("cox-meftun-ve-uzun-bir-secret-key-32-character-olmalidir".getBytes()))
+                    .verifyWith(Keys.hmacShaKeyFor(tokenConfigProperties.getJwtProperties().getSecret().getBytes()))
                     .build()
                     .parseSignedClaims(token)
                     .getPayload();
@@ -65,6 +67,7 @@ public class JwtAuthRequestFilter extends OncePerRequestFilter {
             SecurityContextHolder.getContext().setAuthentication(auth);
 
         } catch (Exception e) {
+            e.printStackTrace();
             SecurityContextHolder.clearContext(); // Token etibarsızdırsa təmizlə
         }
 
