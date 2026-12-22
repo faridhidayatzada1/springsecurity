@@ -3,7 +3,7 @@ application:
     akb:
       credentials:
         iss: '2222'
-        aud: 'gw-accr-test.e-cbar.az'
+        aud: 'gw-card.az'
         roles: "ROLE_USER"
 security-jwt:
   jwtProperties:
